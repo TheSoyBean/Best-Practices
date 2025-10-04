@@ -1,0 +1,461 @@
+Ï Linux Command Line Step-by-Step Guide: Terminal Basics
+
+  I'll teach you essential Linux command line skills from beginner to intermediate level.
+
+  Understanding the Terminal
+
+  The terminal (command line) is a text interface to your computer:
+  - Faster than clicking through menus
+  - More powerful for automation
+  - Essential for programming and server work
+
+  Think of it as:
+  - Direct communication with your computer
+  - A text-based control panel
+  - The foundation of system administration
+
+  ---
+  Part 1: Basic Navigation
+
+  Know where you are and move around:
+
+  # Print working directory (where am I?)
+  pwd
+
+  # List files in current directory
+  ls
+
+  # List with details
+  ls -l
+
+  # List including hidden files
+  ls -la
+
+  # Change directory
+  cd Documents
+  cd /home/username
+  cd ..           # Go up one level
+  cd ~            # Go to home directory
+  cd -            # Go to previous directory
+
+  Practice:
+  pwd
+  ls
+  cd Documents
+  pwd
+  cd ~
+
+  ---
+  Part 2: Working with Files
+
+  Create, view, and manage files:
+
+  # Create empty file
+  touch filename.txt
+
+  # View file contents
+  cat filename.txt
+
+  # View large files (page by page)
+  less filename.txt
+  # Press q to quit
+
+  # View first 10 lines
+  head filename.txt
+
+  # View last 10 lines
+  tail filename.txt
+
+  # View last 20 lines
+  tail -n 20 filename.txt
+
+  # Follow file updates (useful for logs)
+  tail -f logfile.txt
+
+  ---
+  Part 3: Working with Directories
+
+  Create and manage folders:
+
+  # Make directory
+  mkdir new_folder
+
+  # Make nested directories
+  mkdir -p parent/child/grandchild
+
+  # Remove empty directory
+  rmdir empty_folder
+
+  # Remove directory and contents (  careful!)
+  rm -r folder_name
+
+  # Remove with confirmation
+  rm -ri folder_name
+
+  Practice:
+  mkdir test_folder
+  cd test_folder
+  touch file1.txt file2.txt
+  ls
+  cd ..
+
+  ---
+  Part 4: Copying, Moving, Deleting
+
+  Manage your files:
+
+  # Copy file
+  cp source.txt destination.txt
+
+  # Copy directory
+  cp -r source_dir destination_dir
+
+  # Move/rename file
+  mv oldname.txt newname.txt
+
+  # Move to different directory
+  mv file.txt /path/to/directory/
+
+  # Delete file
+  rm file.txt
+
+  # Delete multiple files
+  rm file1.txt file2.txt
+
+  # Delete with confirmation
+  rm -i file.txt
+
+    Warning: Deleted files don't go to trash - they're gone!
+
+  ---
+  Part 5: Viewing and Searching
+
+  Find what you need:
+
+  # Search in files
+  grep "search term" filename.txt
+
+  # Search recursively in directory
+  grep -r "search term" directory/
+
+  # Case-insensitive search
+  grep -i "search term" filename.txt
+
+  # Find files by name
+  find . -name "*.txt"
+
+  # Find files modified in last 7 days
+  find . -mtime -7
+
+  # Search command history
+  history | grep "git"
+
+  ---
+  Part 6: File Permissions
+
+  Understanding permissions:
+
+  # View permissions
+  ls -l
+  # Shows: drwxr-xr-x
+
+  Permission format: [type][owner][group][others]
+  - r = read (4)
+  - w = write (2)
+  - x = execute (1)
+
+  # Make file executable
+  chmod +x script.sh
+
+  # Set specific permissions
+  chmod 755 script.sh  # rwxr-xr-x
+  chmod 644 file.txt   # rw-r--r--
+
+  # Change owner
+  sudo chown username file.txt
+
+  ---
+  Part 7: Text Editing in Terminal
+
+  Quick file editing:
+
+  # Edit with nano (beginner-friendly)
+  nano filename.txt
+  # Ctrl+O to save, Ctrl+X to exit
+
+  # Edit with vim (more powerful)
+  vim filename.txt
+  # Press i to insert, Esc to exit insert mode
+  # :wq to save and quit
+
+  # Append to file
+  echo "new line" >> file.txt
+
+  # Overwrite file
+  echo "new content" > file.txt
+
+  ---
+  Part 8: Process Management
+
+  Control running programs:
+
+  # List running processes
+  ps aux
+
+  # Interactive process viewer
+  top
+  # Press q to quit
+
+  # Better process viewer
+  htop
+  # Press q to quit
+
+  # Find process by name
+  ps aux | grep python
+
+  # Kill process by ID
+  kill 1234
+
+  # Force kill
+  kill -9 1234
+
+  # Kill by name
+  pkill process_name
+
+  ---
+  Part 9: System Information
+
+  Learn about your system:
+
+  # Disk usage
+  df -h
+
+  # Directory size
+  du -sh directory/
+
+  # Memory usage
+  free -h
+
+  # System info
+  uname -a
+
+  # CPU info
+  lscpu
+
+  # Check OS version
+  cat /etc/os-release
+
+  ---
+  Part 10: Pipes and Redirection
+
+  Combine commands powerfully:
+
+  # Pipe output to another command
+  ls -l | grep ".txt"
+
+  # Save output to file
+  ls -l > filelist.txt
+
+  # Append output to file
+  date >> log.txt
+
+  # Chain commands (AND)
+  mkdir project && cd project
+
+  # Run if previous fails (OR)
+  command1 || command2
+
+  Examples:
+  cat file.txt | grep "error" | wc -l
+  ps aux | grep python | awk '{print $2}'
+
+  ---
+  Part 11: Useful Shortcuts
+
+  Work faster in terminal:
+
+  Ctrl+C - Stop current command
+  Ctrl+Z - Suspend current command
+  Ctrl+D - Exit terminal/logout
+  Ctrl+L - Clear screen (or type 'clear')
+  Ctrl+A - Go to start of line
+  Ctrl+E - Go to end of line
+  Ctrl+U - Delete from cursor to start
+  Ctrl+K - Delete from cursor to end
+  Ctrl+R - Search command history
+  Tab - Auto-complete
+  !! - Repeat last command
+  !$ - Last argument of previous command
+
+  ---
+  Part 12: Package Management
+
+  Install software (Ubuntu/Debian):
+
+  # Update package list
+  sudo apt update
+
+  # Upgrade installed packages
+  sudo apt upgrade
+
+  # Install package
+  sudo apt install package-name
+
+  # Remove package
+  sudo apt remove package-name
+
+  # Search for package
+  apt search keyword
+
+  For other distros:
+  - Fedora/RHEL: dnf or yum
+  - Arch: pacman
+  - macOS: brew
+
+  ---
+  Part 13: Network Commands
+
+  Basic networking:
+
+  # Test connection
+  ping google.com
+
+  # Download file
+  wget https://example.com/file.zip
+
+  # Better download tool
+  curl -O https://example.com/file.zip
+
+  # Check network interfaces
+  ip addr
+
+  # DNS lookup
+  nslookup google.com
+
+  # Network statistics
+  netstat -tuln
+
+  ---
+  Part 14: Archive and Compression
+
+  Work with compressed files:
+
+  # Create tar.gz archive
+  tar -czf archive.tar.gz directory/
+
+  # Extract tar.gz
+  tar -xzf archive.tar.gz
+
+  # Create zip
+  zip -r archive.zip directory/
+
+  # Extract zip
+  unzip archive.zip
+
+  # View archive contents
+  tar -tzf archive.tar.gz
+
+  ---
+  Part 15: Aliases and Customization
+
+  Make terminal your own:
+
+  # Create alias (temporary)
+  alias ll='ls -la'
+  alias update='sudo apt update && sudo apt upgrade'
+
+  # Make permanent (add to ~/.bashrc or ~/.zshrc)
+  echo "alias ll='ls -la'" >> ~/.bashrc
+  source ~/.bashrc
+
+  Useful aliases:
+  alias ..='cd ..'
+  alias ...='cd ../..'
+  alias h='history'
+  alias c='clear'
+
+  ---
+  Hands-On Practice Exercise
+
+  Complete workflow practice:
+
+  1. Create project structure:
+  mkdir -p myproject/{src,docs,tests}
+  cd myproject
+
+  2. Create files:
+  touch src/main.py docs/README.md tests/test.py
+
+  3. View structure:
+  tree .
+  # or: ls -R
+
+  4. Add content:
+  echo "# My Project" > docs/README.md
+
+  5. View content:
+  cat docs/README.md
+
+  6. Find Python files:
+  find . -name "*.py"
+
+  7. Create archive:
+  cd ..
+  tar -czf myproject.tar.gz myproject/
+
+  8. Check size:
+  du -sh myproject.tar.gz
+
+  ---
+  Quick Reference Card
+
+  # Navigation
+  pwd              # Current directory
+  ls -la           # List all files
+  cd directory     # Change directory
+  cd ~             # Go home
+
+  # Files
+  touch file       # Create file
+  cat file         # View file
+  cp src dest      # Copy
+  mv src dest      # Move/rename
+  rm file          # Delete
+
+  # Directories
+  mkdir dir        # Create directory
+  rm -r dir        # Delete directory
+
+  # Search
+  grep text file   # Search in file
+  find . -name "*" # Find files
+
+  # System
+  top              # Processes
+  df -h            # Disk space
+  free -h          # Memory
+
+  ---
+  Advanced Tips
+
+  1. Use wildcards:
+     * - matches anything
+     ? - matches one character
+     Example: rm *.txt
+
+  2. Command substitution:
+     echo "Today is $(date)"
+     cd $(find . -name "project")
+
+  3. Background jobs:
+     command &           # Run in background
+     jobs                # List background jobs
+     fg                  # Bring to foreground
+
+  4. SSH (remote access):
+     ssh user@hostname
+     scp file.txt user@host:/path
+
+  5. Screen multiplexer:
+     tmux                # Start session
+     screen              # Alternative

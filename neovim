@@ -1,0 +1,133 @@
+Neovim Step-by-Step Guide
+
+  I'll teach you neovim using the files in your HuaweiiMod repo. Let's start from the basics.
+
+  Part 1: Understanding Neovim Modes
+
+  Neovim has different modes. The main ones are:
+  - Normal mode: For navigation and commands (default)
+  - Insert mode: For typing/editing text
+  - Visual mode: For selecting text
+  - Command mode: For running commands (save, quit, etc.)
+
+  Part 2: Opening Neovim
+
+  Let's start:
+
+  nvim D2Specs.md
+
+  Try this command in your terminal. You'll see the D2Specs.md file open.
+
+  Part 3: Basic Navigation (Normal Mode)
+
+  When you first open neovim, you're in Normal mode. Use these keys to move around:
+
+  - h - left
+  - j - down
+  - k - up
+  - l - right
+
+  Practice: Move around the D2Specs.md file using h, j, k, l
+
+  Other useful navigation:
+  - w - jump forward one word
+  - b - jump back one word
+  - 0 - go to start of line
+  - $ - go to end of line
+  - gg - go to top of file
+  - G - go to bottom of file
+  - Ctrl+d - scroll down half page
+  - Ctrl+u - scroll up half page
+
+  Part 4: Entering Insert Mode (Editing Text)
+
+  To start typing, enter Insert mode:
+
+  - i - insert before cursor
+  - a - insert after cursor
+  - I - insert at start of line
+  - A - insert at end of line
+  - o - open new line below
+  - O - open new line above
+
+  Practice:
+  1. Press i to enter Insert mode
+  2. Type some text
+  3. Press Esc to return to Normal mode
+
+  Part 5: Saving and Quitting
+
+  Press : to enter Command mode (you'll see : at the bottom):
+
+  - :w - save (write) file
+  - :q - quit
+  - :wq - save and quit
+  - :q! - quit without saving
+  - ZZ - save and quit (from Normal mode)
+  - ZQ - quit without saving (from Normal mode)
+
+  Practice:
+  1. Make a small edit
+  2. Type :wq and press Enter to save and quit
+
+  Part 6: Deleting Text (Normal Mode)
+
+  - x - delete character under cursor
+  - dd - delete entire line
+  - dw - delete word
+  - d$ - delete to end of line
+  - d0 - delete to start of line
+  - u - undo
+  - Ctrl+r - redo
+
+  Part 7: Copy and Paste
+
+  - yy - yank (copy) line
+  - yw - yank word
+  - p - paste after cursor
+  - P - paste before cursor
+
+  Part 8: Search
+
+  - /text - search forward for "text"
+  - ?text - search backward
+  - n - next match
+  - N - previous match
+
+  Part 9: Visual Mode (Selecting Text)
+
+  - v - start visual mode (character selection)
+  - V - start visual line mode (line selection)
+  - Ctrl+v - start visual block mode
+
+  Once selected, you can:
+  - d - delete selection
+  - y - yank (copy) selection
+  - > - indent right
+  - < - indent left
+
+  Part 10: File Navigation
+
+  Open neovim with the file explorer:
+  nvim .
+
+  Or from within neovim:
+  - :e filename - edit a file
+  - :Ex - open file explorer
+  - :bp - previous buffer
+  - :bn - next buffer
+  - :ls - list open buffers
+
+  ---
+  Hands-On Practice Exercise
+
+  Let me give you a practice exercise:
+
+  1. Open the file: nvim huaweimod-guide.md
+  2. Enter Insert mode: Press i
+  3. Type: "# D2 Watch Modification Guide"
+  4. Exit Insert mode: Press Esc
+  5. New line: Press o
+  6. Add content: Type "This project focuses on modifying the D2 smartwatch."
+  7. Save and quit: Press Esc, then type :wq
+

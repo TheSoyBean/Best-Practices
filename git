@@ -1,0 +1,356 @@
+● Git Step-by-Step Guide: From Installation to Saving Files
+
+  I'll teach you Git from scratch, starting with installation and setup.
+
+  Understanding Git's "Save" Workflow
+
+  Git has a 3-step process to "save" files:
+  1. Stage files (prepare them for saving)
+  2. Commit files (save to local repository)
+  3. Push files (upload to GitHub)
+
+  Think of it like:
+  - Stage = putting items in a box
+  - Commit = sealing the box with a label
+  - Push = shipping the box to GitHub
+
+  ---
+  Part 1: Installing Git
+
+  First, you need to install Git on your system:
+
+  # Linux (Ubuntu/Debian)
+  sudo apt update
+  sudo apt install git
+
+  # Linux (Fedora)
+  sudo dnf install git
+
+  # Linux (Arch)
+  sudo pacman -S git
+
+  # macOS (using Homebrew)
+  brew install git
+
+  # macOS (using Xcode Command Line Tools)
+  xcode-select --install
+
+  # Windows
+  Download from: https://git-scm.com/download/win
+  Run the installer and use default settings
+
+  Verify installation:
+  git --version
+
+  You should see something like: git version 2.40.0
+
+  Practice: Install Git and check the version.
+
+  ---
+  Part 2: Initial Git Configuration
+
+  Set up your identity (required before first commit):
+
+  # Set your name (shows in commits)
+  git config --global user.name "Your Name"
+
+  # Set your email (must match GitHub email)
+  git config --global user.email "your.email@example.com"
+
+  # Set default branch name to 'main'
+  git config --global init.defaultBranch main
+
+  # Set default editor (optional)
+  git config --global core.editor "nvim"
+  # or "nano" or "vim" or "code" (VS Code)
+
+  View your configuration:
+  git config --list
+
+  View specific setting:
+  git config user.name
+  git config user.email
+
+  Practice:
+  git config --global user.name "John Doe"
+  git config --global user.email "john@example.com"
+  git config --list
+
+  ---
+  Part 3: Initializing a Git Repository
+
+  Two ways to start with Git:
+
+  Method 1: Initialize a new repository
+
+  # Create a new project folder
+  mkdir my-project
+  cd my-project
+
+  # Initialize Git
+  git init
+
+  # Verify (you should see a .git folder)
+  ls -la
+
+  You'll see: Initialized empty Git repository in /path/to/my-project/.git/
+
+  Method 2: Clone an existing repository
+
+  # Clone from GitHub
+  git clone https://github.com/username/repository-name.git
+
+  # Clone into specific folder
+  git clone https://github.com/username/repo.git my-folder
+
+  # Clone your HuaweiiMod repository
+  git clone https://github.com/yourusername/HuaweiiMod.git
+  cd HuaweiiMod
+
+  Practice:
+  mkdir test-project
+  cd test-project
+  git init
+  git status
+
+  ---
+  Part 4: Connecting to GitHub
+
+  If you initialized locally, connect to GitHub:
+
+  # 1. Create a repository on GitHub first (github.com)
+  #    Click "+" → "New repository"
+  #    Don't initialize with README
+
+  # 2. Add remote connection
+  git remote add origin https://github.com/username/repository-name.git
+
+  # 3. Verify remote
+  git remote -v
+
+  # You should see:
+  # origin  https://github.com/username/repo.git (fetch)
+  # origin  https://github.com/username/repo.git (push)
+
+  To change remote URL:
+  git remote set-url origin https://github.com/username/new-repo.git
+
+  To remove remote:
+  git remote remove origin
+
+  ---
+  Part 5: Your First Commit
+
+  Create your first commit:
+
+  # Create a README file
+  echo "# My Project" > README.md
+
+  # Check status
+  git status
+
+  # Stage the file
+  git add README.md
+
+  # Commit
+  git commit -m "Initial commit"
+
+  # Push to GitHub
+  git push -u origin main
+
+  The -u flag sets upstream, so future pushes just need: git push
+
+  Practice:
+  echo "# Test Project" > README.md
+  git add README.md
+  git commit -m "Initial commit"
+
+  ---
+  Part 6: Check What's Changed
+
+  Before saving, see what files have changed:
+
+  git status
+
+  This shows:
+  - Untracked files: New files Git doesn't know about yet (red)
+  - Modified files: Files you've changed (red)
+  - Staged files: Files ready to commit (green)
+
+  Practice: Run git status now in your repo.
+
+  ---
+  Part 7: Stage Files (Add to the Box)
+
+  To prepare files for saving, you need to stage them:
+
+  # Stage a specific file
+  git add D2Specs.md
+
+  # Stage multiple specific files
+  git add D2Specs.md huaweimod-guide.md
+
+  # Stage all changed files
+  git add .
+
+  # Stage all files with a pattern
+  git add *.md
+
+  Practice:
+  git status           # See what's changed
+  git add D2Specs.md   # Stage one file
+  git status           # See it turn green
+
+  ---
+  Part 8: Commit Files (Seal the Box)
+
+  A commit saves your staged changes with a message describing what you did:
+
+  git commit -m "Your message here"
+
+  Good commit messages:
+  - ✅ git commit -m "Add D2 watch specifications"
+  - ✅ git commit -m "Fix typo in hardware section"
+  - ✅ git commit -m "Update modification guide with battery info"
+
+  Bad commit messages:
+  - ❌ git commit -m "stuff"
+  - ❌ git commit -m "asdf"
+  - ❌ git commit -m "changes"
+
+  Practice:
+  git add D2Specs.md huaweimod-guide.md
+  git commit -m "Add initial documentation for D2 watch project"
+
+  ---
+  Part 9: Push to GitHub (Ship the Box)
+
+  Send your commits to GitHub:
+
+  # First time (set upstream branch)
+  git push -u origin master
+
+  # Or if using main branch
+  git push -u origin main
+
+  # After first time, just use
+  git push
+
+  Practice:
+  git push -u origin master
+
+  ---
+  Part 10: View Your History
+
+  See what you've saved:
+
+  # View commit history
+  git log
+
+  # View compact history
+  git log --oneline
+
+  # View last 5 commits
+  git log -5
+
+  # Quit the log view by pressing 'q'
+
+  ---
+  Part 11: Common Workflows
+
+  Workflow 1: Saving All Changes
+
+  git status                    # Check what changed
+  git add .                     # Stage everything
+  git commit -m "Description"   # Commit with message
+  git push                      # Upload to GitHub
+
+  Workflow 2: Saving Specific Files
+
+  git status                           # Check what changed
+  git add file1.md file2.md            # Stage specific files
+  git commit -m "Update documentation" # Commit
+  git push                             # Upload to GitHub
+
+  Workflow 3: Quick Add & Commit
+
+  git commit -am "Message"  # Stages AND commits modified files
+  git push                  # Upload to GitHub
+  ⚠ Note: -am only works for modified files, not new files.
+
+  ---
+  Part 12: Checking Differences
+
+  See exactly what changed:
+
+  # See unstaged changes
+  git diff
+
+  # See staged changes
+  git diff --staged
+
+  # See changes in a specific file
+  git diff D2Specs.md
+
+  ---
+  Part 13: Unstaging Files
+
+  Made a mistake? Unstage files:
+
+  # Unstage a specific file
+  git restore --staged D2Specs.md
+
+  # Unstage all files
+  git restore --staged .
+
+  ---
+  Part 14: Undoing Changes
+
+  Discard changes to a file (⚠ permanent!):
+
+  # Discard changes in a file
+  git restore D2Specs.md
+
+  # Discard all changes
+  git restore .
+
+  ---
+  Hands-On Practice Exercise
+
+  Let's do a complete workflow:
+
+  1. Edit a file:
+  nvim huaweimod-guide.md
+  1. Add some text, save with :wq
+  2. Check status:
+  git status
+  3. Stage the file:
+  git add huaweimod-guide.md
+  4. Check status again:
+  git status
+  4. (File should be green now)
+  5. Commit:
+  git commit -m "Add modification guide content"
+  6. Push to GitHub:
+  git push
+  7. View history:
+  git log --oneline
+
+  ---
+  Quick Reference Card
+
+  # Essential commands
+  git status              # What's changed?
+  git add <file>         # Stage file
+  git add .              # Stage all
+  git commit -m "msg"    # Save with message
+  git push               # Upload to GitHub
+
+  # View & History
+  git log                # View commits
+  git log --oneline      # Compact view
+  git diff               # See changes
+
+  # Undo
+  git restore --staged <file>  # Unstage
+  git restore <file>           # Discard changes
